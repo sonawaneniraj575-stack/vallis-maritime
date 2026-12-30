@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  --color-abyss: #060D13;
+  --color-storm: #0E1A24;
+  --color-salt: #F2F4F3;
+  --color-porcelain: #F8FAFC;
+  --color-mist: #7A8B99;
+  --color-bronze: #C59B6D;
+  --color-hairline: rgba(226, 232, 240, 0.12);
+  --color-hairline-dark: rgba(6, 13, 19, 0.12);
+
+  --font-display: 'Syne', sans-serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-abyss: #060D13;
+  --bg-storm: #0E1A24;
+  --bg-salt: #F2F4F3;
+  --ink-porcelain: #F8FAFC;
+  --ink-mist: #7A8B99;
+  --accent-bronze: #C59B6D;
+  --grid-hairline: rgba(226, 232, 240, 0.12);
+  --grid-hairline-dark: rgba(6, 13, 19, 0.12);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-abyss);
+    color: var(--ink-porcelain);
+    font-family: 'Syne', sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-abyss);
+    color: var(--ink-porcelain);
+    overflow-x: clip;
+  }
+
+  /* Custom subtle scrollbars */
+  ::-webkit-scrollbar {
+    width: 3px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #060D13;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(197, 155, 109, 0.45);
+  }
+}
+
+/* Hide default cursor only when custom fine-pointer cursor is active */
+@media (pointer: fine) and (hover: hover) {
+  body.has-compass-cursor,
+  body.has-compass-cursor a,
+  body.has-compass-cursor button,
+  body.has-compass-cursor [data-cursor] {
+    cursor: none !important;
+  }
+}
+
+/* Lenis smooth scroll base rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Architectural hairline utilities */
+.rule-light {
+  border-color: rgba(226, 232, 240, 0.12);
+}
+
+.rule-dark {
+  border-color: rgba(6, 13, 19, 0.12);
+}
+
+/* Fine film grain overlay for museum photographic tactility */
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  opacity: 0.045;
+  pointer-events: none;
+}
+
+/* Nautical editorial image grading for palette harmony */
+.grade-abyss {
+  filter: saturate(0.68) contrast(1.08) brightness(0.86);
+}
+
+.grade-slate {
+  filter: saturate(0.74) contrast(1.06) brightness(0.9);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rotating compass degree ring animation */
+@keyframes compassSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.compass-spin {
+  animation: compassSpin 18s linear infinite;
+}
+
+@keyframes subtlePulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.telemetry-pulse {
+  animation: subtlePulse 3.2s ease-in-out infinite;
+}
